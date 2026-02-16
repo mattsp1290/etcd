@@ -14,6 +14,7 @@
 
 package mvcc
 
+// EVOLVE-BLOCK-START
 import (
 	"bytes"
 	"errors"
@@ -21,6 +22,8 @@ import (
 
 	"go.uber.org/zap"
 )
+
+// EVOLVE-BLOCK-END
 
 var ErrRevisionNotFound = errors.New("mvcc: revision not found")
 
@@ -212,6 +215,7 @@ func (ki *keyIndex) since(lg *zap.Logger, rev int64) []Revision {
 // compact compacts a keyIndex by removing the versions with smaller or equal
 // revision than the given atRev except the largest one.
 // If a generation becomes empty during compaction, it will be removed.
+// EVOLVE-BLOCK-START
 func (ki *keyIndex) compact(lg *zap.Logger, atRev int64, available map[Revision]struct{}) {
 	if ki.isEmpty() {
 		lg.Panic(
@@ -234,6 +238,8 @@ func (ki *keyIndex) compact(lg *zap.Logger, atRev int64, available map[Revision]
 	ki.generations = ki.generations[genIdx:]
 }
 
+// EVOLVE-BLOCK-END
+
 // keep finds the revision to be kept if compact is called at given atRev.
 func (ki *keyIndex) keep(atRev int64, available map[Revision]struct{}) {
 	if ki.isEmpty() {
@@ -255,6 +261,7 @@ func (ki *keyIndex) keep(atRev int64, available map[Revision]struct{}) {
 	}
 }
 
+// EVOLVE-BLOCK-START
 func (ki *keyIndex) doCompact(atRev int64, available map[Revision]struct{}) (genIdx int, revIndex int) {
 	// walk until reaching the first revision smaller or equal to "atRev",
 	// and add the revision to the available map
@@ -281,9 +288,14 @@ func (ki *keyIndex) doCompact(atRev int64, available map[Revision]struct{}) (gen
 	return genIdx, revIndex
 }
 
+// EVOLVE-BLOCK-END
+
+// EVOLVE-BLOCK-START
 func (ki *keyIndex) isEmpty() bool {
 	return len(ki.generations) == 1 && ki.generations[0].isEmpty()
 }
+
+// EVOLVE-BLOCK-END
 
 // findGeneration finds out the generation of the keyIndex that the
 // given rev belongs to. If the given rev is at the gap of two generations,
@@ -356,6 +368,7 @@ func (g *generation) isEmpty() bool { return g == nil || len(g.revs) == 0 }
 // walk returns until: 1. it finishes walking all pairs 2. the function returns false.
 // walk returns the position at where it stopped. If it stopped after
 // finishing walking, -1 will be returned.
+// EVOLVE-BLOCK-START
 func (g *generation) walk(f func(rev Revision) bool) int {
 	l := len(g.revs)
 	for i := range g.revs {
@@ -366,6 +379,8 @@ func (g *generation) walk(f func(rev Revision) bool) int {
 	}
 	return -1
 }
+
+// EVOLVE-BLOCK-END
 
 func (g *generation) String() string {
 	return fmt.Sprintf("g: created[%d] ver[%d], revs %#v\n", g.created, g.ver, g.revs)

@@ -14,12 +14,15 @@
 
 package mvcc
 
+// EVOLVE-BLOCK-START
 import (
 	"sync"
 
 	"go.uber.org/zap"
 	"k8s.io/utils/third_party/forked/golang/btree"
 )
+
+// EVOLVE-BLOCK-END
 
 type index interface {
 	Get(key []byte, atRev int64) (rev, created Revision, ver int64, err error)
@@ -189,6 +192,7 @@ func (ti *treeIndex) Tombstone(key []byte, rev Revision) error {
 	return ki.tombstone(ti.lg, rev.Main, rev.Sub)
 }
 
+// EVOLVE-BLOCK-START
 func (ti *treeIndex) Compact(rev int64) map[Revision]struct{} {
 	available := make(map[Revision]struct{})
 	ti.lg.Info("compact tree index", zap.Int64("revision", rev))
@@ -212,6 +216,8 @@ func (ti *treeIndex) Compact(rev int64) map[Revision]struct{} {
 	})
 	return available
 }
+
+// EVOLVE-BLOCK-END
 
 // Keep finds all revisions to be kept for a Compaction at the given rev.
 func (ti *treeIndex) Keep(rev int64) map[Revision]struct{} {
