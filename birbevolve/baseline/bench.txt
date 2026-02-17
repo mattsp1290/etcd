@@ -1,0 +1,10 @@
+goos: linux
+goarch: arm64
+pkg: go.etcd.io/etcd/server/v3/storage/mvcc
+BenchmarkIndexCompact1-20          	22299129	       160.8 ns/op	     128 B/op	       3 allocs/op
+BenchmarkIndexCompact100-20        	  350128	      9511 ns/op	    6775 B/op	      12 allocs/op
+BenchmarkIndexCompact10000-20      	   10000	    966749 ns/op	  455515 B/op	      51 allocs/op
+BenchmarkIndexCompact100000-20     	     346	  10368742 ns/op	   15211 B/op	      14 allocs/op
+BenchmarkIndexCompact1000000-20    	     100	 321375644 ns/op	    7832 B/op	      11 allocs/op
+PASS
+ok  	go.etcd.io/etcd/server/v3/storage/mvcc	69.243s
