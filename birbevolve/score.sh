@@ -1,13 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ $# -ne 2 ]; then
-  echo "Usage: $0 <baseline_dir> <candidate_dir>" >&2
-  exit 1
-fi
-
-BASELINE_DIR="$1"
-CANDIDATE_DIR="$2"
+BASELINE_DIR="${1:-birbevolve/baseline}"
+CANDIDATE_DIR="${2:-birbevolve/pprof_output}"
 
 # Parse bench.txt to extract totals for ns/op, B/op, allocs/op
 # Sums across all benchmark lines
